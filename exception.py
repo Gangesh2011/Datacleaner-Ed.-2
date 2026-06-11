@@ -101,5 +101,24 @@ Please provide a valid path.
     logger.error(error_msg)
     raise FileNotFoundError (error_msg)
 
+def raise_dataframe_required_error():
+    """Raise an error when the input is a pandas Series instead of a DataFrame"""
+    error_msg = """ 
+Pandas Series objects are not supported in DataCleaner Ed.02.
+
+Reason:
+DataCleaner operations are designed for pandas DataFrames and may rely on:
+- multiple columns
+- row/column masks
+- groupby operations
+
+Convert the Series to a DataFrame before using DataCleaner.
+
+Example:
+series.to_frame()
+    """
+    logger.error(error_msg)
+    raise ValueError (error_msg)
 if __name__ == '__main__':
+    raise_dataframe_required_error()
     print("radhe Krishna")

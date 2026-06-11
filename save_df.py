@@ -1,9 +1,9 @@
 # Radhe Krishna
 from exception import raise_path_not_found_error
 from record_history import logger
-from exception import raise_undefined_key_error, validate_dict_schema, invalid_rule_dict_format_error, unsupported_file_format_error
+from exception import raise_undefined_key_error, validate_dict_schema, invalid_rule_dict_format_error, unsupported_file_format_error, raise_dataframe_required_error
 from config import operation_safety_parameter
-import os
+from pathlib import Path
 import pandas as pd
 
 def get_operation_percentage(cell_count: int, cells_changed: int):
@@ -121,30 +121,47 @@ def save_to_df(file_path: str, stat: dict) -> None:
 
 def validate_filesource_info(file_source: pd.DataFrame | str, save_path: str) -> tuple[pd.DataFrame | pd.Series, str]:
     
-    if not isinstance(save_path, str) or not save_path.endswith('.csv'): # save_path is invalid
+    if isinstance(save_path, str) or Path(save_path).suffix != '.csv': # save_path is invalid
         unsupported_file_format_error(file_path=save_path)    
 
-    if isinstance(file_source, pd.DataFrame) or isinstance(file_source, pd.Series):
+    if isinstance(file_source, pd.Series):
+        raise_dataframe_required_error()
+        
+    if isinstance(file_source, pd.DataFrame):
         return file_source, save_path 
     
-    if not isinstance(file_source, str) or not file_source.endswith('.csv'):  # file source is invalid
+    if isinstance(file_source, str) and Path(file_source).suffix != '.csv':  # file source is invalid
         unsupported_file_format_error(file_path=file_source)    
 
-    if not os.path.exists(file_source):
+    if not Path(file_source).exists():
         raise_path_not_found_error(file_path=file_source) 
     
     return pd.read_csv(file_source), save_path
 
+def extract_copy_name(copy_name: str, save_path: str) -> str:
+    if copy_name:
+        return copy_name
+    # else:
+        # extract file name from save_path
+        # file_name = os.path.basename(save_path)
+
 class SaveFile():
-    def __init__(self, file_source: pd.DataFrame | str, save_path: str, copy_name: str = ''):
-        pass       
+    def __init__(self, file_source: pd.DataFrame | str, save_path: str, copy_name: str = None):
+        self.df, self.save_path = validate_filesource_info(file_source, save_path) 
+        pass
 
 if __name__ == '__main__':
+    print('radhe Krishna')
     logger.debug('Radhe Krishna')
-    print("Radhe Krishna")
-    print('Radhe Krishna')
+    test_file = 'not_created.csv',
+    test_file2 = 'developer.log'
+    test_file3 = 'test.psv'
 
+    test_series = pd.Series([1,2,3])
+    test_df = pd.DataFrame({1:[2,3,4], 2:[3,4,5]})    
 
+    out1, out2 = validate_filesource_info(3, test_file3)
+    print(out1, out2)
     stat = {
         'operation': 'drop_operation',
         'row_count' : 100,
