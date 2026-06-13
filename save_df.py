@@ -2,7 +2,7 @@
 from exception import raise_path_not_found_error
 from record_history import logger
 from exception import raise_undefined_key_error, validate_dict_schema, invalid_rule_dict_format_error, unsupported_file_format_error, raise_dataframe_required_error
-from config import operation_safety_parameter
+from config import operation_safety_matched_thresholds
 from pathlib import Path
 import pandas as pd
 
@@ -40,7 +40,7 @@ Naming convention:
   "copy_at"      -> "copy_message"
   "block_at"     -> "block_message"
 
-## Parameters
+## matched_thresholds
 
 rules : dict
 Dictionary containing risk thresholds and their associated messages.
@@ -67,26 +67,26 @@ ValueError
 If the rule configuration does not follow the expected format
 or if a threshold has no associated message.
 """
-    associated_parameter_msg = []
-    parameter = [] 
+    matched_thresholds_message = []
+    matched_thresholds = [] 
     
     for key, value in rules.items():
         if isinstance(value, int) and operation_pct >= value:
-            parameter.append((key, value))
+            matched_thresholds.append((key, value))
         else:
-            associated_parameter_msg.append((key, value))    
+            matched_thresholds_message.append((key, value))    
     
-    if len(parameter) == 0: return True, None
-    parameter = max(parameter, key= lambda x: x[1])
-    associated_parameter_msg = (item[1] for item in associated_parameter_msg if item[0].endswith(f'.{parameter[0]}'))
+    if len(matched_thresholds) == 0: return True, None                # Operation is safe.
+    matched_thresholds = max(matched_thresholds, key= lambda x: x[1])
+    matched_thresholds_message = (item[1] for item in matched_thresholds_message if item[0].endswith(f'.{matched_thresholds[0]}'))
     
     try:
-        return False, next(associated_parameter_msg)
+        return False, next(matched_thresholds_message)    # Operation is unsafe 
     except StopIteration:
         invalid_rule_dict_format_error()
 
-def check_dict_parameters(stat: dict) -> dict:
-    """HELPER FUNCTION:  This functiom will check for the parameters given in stat, 
+def check_dict_matched_thresholds(stat: dict) -> dict:
+    """HELPER FUNCTION:  This functiom will check for the matched_thresholds given in stat, 
     and return rules by which I will define whether operaion is risky or not"""
     
     expected_dict = {
@@ -98,12 +98,12 @@ def check_dict_parameters(stat: dict) -> dict:
     }
     validate_dict_schema(dic=stat, expected_dic=expected_dict)
     try:
-        extracted_safety_parameters = operation_safety_parameter[stat['operation']]
-        return extracted_safety_parameters
+        extracted_safety_matched_thresholds = operation_safety_matched_thresholds[stat['operation']]
+        return extracted_safety_matched_thresholds
     except KeyError:
         raise_undefined_key_error(
             given_key=stat['operation'],
-            defined_keys=operation_safety_parameter.keys(),
+            defined_keys=operation_safety_matched_thresholds.keys(),
             key_name="operation",
         )
         
@@ -117,11 +117,16 @@ def save_to_df(file_path: str, stat: dict) -> None:
 (iv) --  cells_changed: how many cells changed? (integer)
 (v) --   rows_affected: How mant rows are affected?? (integer)
     """
-    rule_dict = check_dict_parameters(stat=stat)
+    rule_dict = check_dict_matched_thresholds(stat=stat)
+    pct_rows_affected = get_operation_percentage(cell_count=stat['cell_count'], cells_changed=stat['cells_changed'])
+    save_operation, operation_risk_message = determine_operation_risk(rules=rule_dict, operation_pct=pct_rows_affected)
+
+    if not save_operation:
+        logger.warning(operation_risk_message)
 
 def validate_filesource_info(file_source: pd.DataFrame | str, save_path: str) -> tuple[pd.DataFrame | pd.Series, str]:
     
-    if isinstance(save_path, str) or Path(save_path).suffix != '.csv': # save_path is invalid
+    if not isinstance(save_path, str) or (isinstance(save_path, str) and Path(save_path).suffix != '.csv'): # save_path is invalid
         unsupported_file_format_error(file_path=save_path)    
 
     if isinstance(file_source, pd.Series):
@@ -129,8 +134,8 @@ def validate_filesource_info(file_source: pd.DataFrame | str, save_path: str) ->
         
     if isinstance(file_source, pd.DataFrame):
         return file_source, save_path 
-    
-    if isinstance(file_source, str) and Path(file_source).suffix != '.csv':  # file source is invalid
+
+    if not isinstance(file_source, str) or (isinstance(file_source, str) and Path(file_source).suffix != '.csv'): # file source is invalid
         unsupported_file_format_error(file_path=file_source)    
 
     if not Path(file_source).exists():
@@ -139,34 +144,24 @@ def validate_filesource_info(file_source: pd.DataFrame | str, save_path: str) ->
     return pd.read_csv(file_source), save_path
 
 def extract_copy_name(copy_name: str, save_path: str) -> str:
+    """
+     Helper Function, The task of this function is to extract copy from file class save df. 
+    by default it will create a copy with "_copy" added to the original name
+    save_path is supposed to have .csv extension as we validate in validate_filesource_info function
+    """
     if copy_name:
         return copy_name
-    # else:
-        # extract file name from save_path
-        # file_name = os.path.basename(save_path)
+    else:
+        base_name = Path(save_path).stem
+        return f"{base_name}_copy.csv"
 
 class SaveFile():
     def __init__(self, file_source: pd.DataFrame | str, save_path: str, copy_name: str = None):
         self.df, self.save_path = validate_filesource_info(file_source, save_path) 
-        pass
+        self.copy_name = extract_copy_name(copy_name, save_path)
+        
 
 if __name__ == '__main__':
     print('radhe Krishna')
     logger.debug('Radhe Krishna')
-    test_file = 'not_created.csv',
-    test_file2 = 'developer.log'
-    test_file3 = 'test.psv'
-
-    test_series = pd.Series([1,2,3])
-    test_df = pd.DataFrame({1:[2,3,4], 2:[3,4,5]})    
-
-    out1, out2 = validate_filesource_info(3, test_file3)
-    print(out1, out2)
-    stat = {
-        'operation': 'drop_operation',
-        'row_count' : 100,
-        'cell_count' : 1000,
-        'cells_changed' : 50,
-        
-    }
-   
+    

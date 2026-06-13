@@ -88,7 +88,8 @@ def unsupported_file_format_error(file_path):
     error_msg = '''
 Unsuported file type:  {file_path}
 Non-csv file are not supported yet
-'''
+'''.format(file_path=file_path)
+
     logger.error(error_msg)
     raise ValueError (error_msg)
 
@@ -120,5 +121,5 @@ series.to_frame()
     logger.error(error_msg)
     raise ValueError (error_msg)
 if __name__ == '__main__':
-    raise_dataframe_required_error()
+
     print("radhe Krishna")

@@ -1,3 +1,172 @@
-2026-06-09 20:19:29 | save_df.py | DEBUG | <module>:6 | --> 
+2026-06-11 18:38:07 | save_df.py | DEBUG | <module>:155 | --> 
 Radhe Krishna
+Radhe Krishna
+2026-06-11 18:38:07 | exception.py | ERROR | raise_path_not_found_error:101 | --> 
+
+Unable to find file at: test.psv.
+Please provide a valid path.
+
+Radhe Krishna
+2026-06-11 18:51:54 | save_df.py | DEBUG | <module>:155 | --> 
+Radhe Krishna
+Radhe Krishna
+2026-06-11 18:51:54 | exception.py | ERROR | unsupported_file_format_error:92 | --> 
+
+Unsuported file type:  {file_path}
+Non-csv file are not supported yet
+
+Radhe Krishna
+2026-06-12 19:02:38 | save_df.py | DEBUG | <module>:155 | --> 
+Radhe Krishna
+Radhe Krishna
+2026-06-12 19:02:38 | exception.py | ERROR | unsupported_file_format_error:92 | --> 
+
+Unsuported file type:  {file_path}
+Non-csv file are not supported yet
+
+Radhe Krishna
+2026-06-12 19:07:06 | save_df.py | DEBUG | <module>:155 | --> 
+Radhe Krishna
+Radhe Krishna
+2026-06-12 19:20:38 | save_df.py | DEBUG | <module>:155 | --> 
+Radhe Krishna
+Radhe Krishna
+2026-06-12 19:20:38 | exception.py | ERROR | unsupported_file_format_error:92 | --> 
+
+Unsuported file type:  test.psv
+Non-csv file are not supported yet
+
+Radhe Krishna
+2026-06-12 19:22:17 | exception.py | ERROR | raise_dataframe_required_error:121 | --> 
+ 
+Pandas Series objects are not supported in DataCleaner Ed.02.
+
+Reason:
+DataCleaner operations are designed for pandas DataFrames and may rely on:
+- multiple columns
+- row/column masks
+- groupby operations
+
+Convert the Series to a DataFrame before using DataCleaner.
+
+Example:
+series.to_frame()
+    
+Radhe Krishna
+2026-06-12 19:22:28 | exception.py | ERROR | raise_dataframe_required_error:121 | --> 
+ 
+Pandas Series objects are not supported in DataCleaner Ed.02.
+
+Reason:
+DataCleaner operations are designed for pandas DataFrames and may rely on:
+- multiple columns
+- row/column masks
+- groupby operations
+
+Convert the Series to a DataFrame before using DataCleaner.
+
+Example:
+series.to_frame()
+    
+Radhe Krishna
+2026-06-12 19:22:50 | save_df.py | DEBUG | <module>:155 | --> 
+Radhe Krishna
+Radhe Krishna
+2026-06-12 19:22:50 | exception.py | ERROR | unsupported_file_format_error:93 | --> 
+
+Unsuported file type:  test.psv
+Non-csv file are not supported yet
+
+Radhe Krishna
+2026-06-12 19:27:16 | exception.py | ERROR | raise_dataframe_required_error:121 | --> 
+ 
+Pandas Series objects are not supported in DataCleaner Ed.02.
+
+Reason:
+DataCleaner operations are designed for pandas DataFrames and may rely on:
+- multiple columns
+- row/column masks
+- groupby operations
+
+Convert the Series to a DataFrame before using DataCleaner.
+
+Example:
+series.to_frame()
+    
+Radhe Krishna
+2026-06-12 19:27:27 | save_df.py | DEBUG | <module>:155 | --> 
+Radhe Krishna
+Radhe Krishna
+2026-06-12 19:27:27 | exception.py | ERROR | unsupported_file_format_error:93 | --> 
+
+Unsuported file type:  test.psv
+Non-csv file are not supported yet
+
+Radhe Krishna
+2026-06-12 19:28:07 | save_df.py | DEBUG | <module>:155 | --> 
+Radhe Krishna
+Radhe Krishna
+2026-06-12 19:28:07 | exception.py | ERROR | unsupported_file_format_error:93 | --> 
+
+Unsuported file type:  developer.log
+Non-csv file are not supported yet
+
+Radhe Krishna
+2026-06-12 19:28:31 | save_df.py | DEBUG | <module>:155 | --> 
+Radhe Krishna
+Radhe Krishna
+2026-06-12 19:28:31 | exception.py | ERROR | unsupported_file_format_error:93 | --> 
+
+Unsuported file type:  developer.log
+Non-csv file are not supported yet
+
+Radhe Krishna
+2026-06-12 19:28:44 | save_df.py | DEBUG | <module>:155 | --> 
+Radhe Krishna
+Radhe Krishna
+2026-06-12 19:29:02 | save_df.py | DEBUG | <module>:155 | --> 
+Radhe Krishna
+Radhe Krishna
+2026-06-12 19:29:02 | exception.py | ERROR | unsupported_file_format_error:93 | --> 
+
+Unsuported file type:  ('not_created.csv',)
+Non-csv file are not supported yet
+
+Radhe Krishna
+2026-06-12 19:29:15 | save_df.py | DEBUG | <module>:155 | --> 
+Radhe Krishna
+Radhe Krishna
+2026-06-12 19:29:15 | exception.py | ERROR | raise_path_not_found_error:102 | --> 
+
+Unable to find file at: not_created.csv.
+Please provide a valid path.
+
+Radhe Krishna
+2026-06-12 19:29:43 | save_df.py | DEBUG | <module>:155 | --> 
+Radhe Krishna
+Radhe Krishna
+2026-06-12 19:29:43 | exception.py | ERROR | unsupported_file_format_error:93 | --> 
+
+Unsuported file type:  test.psv
+Non-csv file are not supported yet
+
+Radhe Krishna
+2026-06-12 19:29:57 | save_df.py | DEBUG | <module>:155 | --> 
+Radhe Krishna
+Radhe Krishna
+2026-06-12 19:29:57 | exception.py | ERROR | raise_dataframe_required_error:121 | --> 
+ 
+Pandas Series objects are not supported in DataCleaner Ed.02.
+
+Reason:
+DataCleaner operations are designed for pandas DataFrames and may rely on:
+- multiple columns
+- row/column masks
+- groupby operations
+
+Convert the Series to a DataFrame before using DataCleaner.
+
+Example:
+series.to_frame()
+    
 Radhe Krishna
